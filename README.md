@@ -26,3 +26,7 @@ The displayed table reports absolute band power. The papers' relative-power resu
 **A spontaneous seizure on EEG.** Armstrong, Saraf, Bhatavdekar and Canal recorded a spontaneous generalized seizure in an adult knockout mouse from their colony. Traces spanning the event provided electrophysiological evidence alongside the observed behavior. Figure 6 shows synchronized spikes across three channels before and after the event. [Armstrong et al., Epilepsy Research (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9050957/#F6)
 
 Published figures are linked at their sources. All signals packaged with this viewer were generated specifically for demonstration.
+
+## Time–frequency heat maps
+
+Select an EDF channel to see its spectrogram alongside its trace and Welch spectrum. Download the displayed channel as a PNG. Each column estimates one-sided power density from a mean-centered 256-sample periodic Tukey window (shape 0.25) with one-eighth overlap, following the archived notebook’s SciPy spectrogram settings. Short recordings use a shorter window and the FFT pads to the next power of two. The display includes DC through the highest available bin at or below 100 Hz. Colors saturate at 80 in the channel’s squared physical units per Hz. Compare colors across recordings only when their physical units match. The original notebooks used filled contours; the viewer displays the individual time–frequency bins.

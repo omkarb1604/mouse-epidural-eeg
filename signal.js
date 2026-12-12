@@ -49,16 +49,23 @@ function parseEDF(buffer) {
   }};
 }
 
-function powerSpectrum(samples, rate) {
-  const width = Math.min(samples.length, Math.round(rate));
+function powerSpectrum(samples, rate, spectrogram = false) {
+  const width = Math.min(samples.length, spectrogram ? 256 : Math.round(rate));
   if (width < 4) throw Error('The preview needs at least four samples per window.');
   const length = 2 ** Math.ceil(Math.log2(width));
-  const window = Float64Array.from({length:width}, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / width));
+  const window = Float64Array.from({length:width}, (_, i) => {
+    if (!spectrogram) return 0.5 - 0.5 * Math.cos(2 * Math.PI * i / width);
+    const edge = Math.min(i, width-i) / width;
+    return edge >= 0.125 ? 1 : (1-Math.cos(8*Math.PI*edge))/2;
+  });
   const energy = window.reduce((sum, x) => sum + x*x, 0);
   const real = new Float64Array(length), imag = new Float64Array(length);
   const density = new Float64Array(length / 2 + 1);
+  const frames = [];
+  const hop = spectrogram ? width - Math.floor(width/8) : Math.max(1,Math.floor(width/2));
+  const bins = Math.min(density.length, Math.floor(100*length/rate)+1);
   let windows = 0;
-  for (let start = 0; start + width <= samples.length; start += Math.max(1, Math.floor(width / 2))) {
+  for (let start = 0; start + width <= samples.length; start += hop) {
     real.fill(0); imag.fill(0);
     let mean = 0;
     for (let i = 0; i < width; i++) mean += samples[start+i] / width;
@@ -82,13 +89,17 @@ function powerSpectrum(samples, rate) {
         }
       }
     }
+    const frame = spectrogram ? new Float32Array(bins) : null;
     for (let k = 0; k < density.length; k++) {
       const factor = k === 0 || k === length/2 ? 1 : 2;
-      density[k] += factor*(real[k]**2 + imag[k]**2)/(energy*rate);
+      const power = factor*(real[k]**2 + imag[k]**2)/(energy*rate);
+      density[k] += power;
+      if (frame && k < bins) frame[k] = power;
     }
+    if (frame) frames.push(frame);
     windows++;
   }
-  return {density: density.map(x => x/windows), step:rate/length};
+  return {density: density.map(x => x/windows), step:rate/length, frames, hop, width};
 }
 
 function integrateBand(density, step, low, high) {

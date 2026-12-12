@@ -9,6 +9,7 @@
 <section><h2>Recording</h2><div class="controls"><label>EDF file <input id="upload" type="file" accept=".edf"></label><label>Channel <select id="channel"></select></label><button id="sample">Use synthetic signal</button></div>
 <p id="status" aria-live="polite"></p><p id="error" role="alert"></p></section>
 <section><h2>Voltage over time</h2><p id="timeInfo"></p><canvas id="trace" aria-label="Voltage over time for selected channel" role="img"></canvas></section>
+<section><h2>Time–frequency heat map</h2><p id="heatInfo"></p><canvas id="heat" role="img" aria-label="Spectrogram of selected channel"></canvas><button id="saveHeat">Download heat map as PNG</button></section>
 <section><h2>Power spectral density</h2><p id="peak"></p><canvas id="spectrum" aria-label="One-sided Welch power spectral density for selected channel" role="img"></canvas></section>
 <section><h2>Power by frequency band</h2><table><thead><tr><th>Band</th><th>Frequency (Hz)</th><th id="units">Power</th></tr></thead><tbody id="bands"></tbody></table></section>
 <section><h2>From recording to research</h2><article><h3>Where was the signal recorded?</h3><p>Saraf and colleagues recorded above the somatosensory and auditory cortices of freely moving adult mice. Comparing frequency bands revealed lower relative alpha power after FPT and elevated baseline relative gamma power above the left somatosensory cortex in the knockout mice.</p><a href="https://pubmed.ncbi.nlm.nih.gov/36473166/#figures">See the electrode map and recording timeline in Figure 4</a></article>
