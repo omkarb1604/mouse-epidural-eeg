@@ -1,12 +1,18 @@
 # Epidural resting-state EEG analysis in mice
 
+[Open the interactive EEG viewer](https://omkarb1604.github.io/mouse-epidural-eeg/)
+
+![Baseline and seizure spectrograms in left and right somatosensory cortex and auditory cortex](examples/baseline-seizure.jpg)
+
+The upper row shows baseline activity. The lower row shows the recorded seizure across the same three cortical sites. Time runs horizontally and frequency vertically. During the seizure, higher power extends across a wider range of frequencies in all three channels. [Armstrong, Saraf, Bhatavdekar and Canal (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9050957/)
+
 Open an EDF recording, select a channel, and inspect the voltage trace, Welch power spectral density and six frequency-band powers. All file processing takes place in the browser. The demo has no build step, upload endpoint, tracker or external runtime dependency.
 
 ## Run the demo
 
 From this directory run `python3 -m http.server 8000 --bind 127.0.0.1`, then open [the local viewer](http://127.0.0.1:8000/). The same files work on GitHub Pages.
 
-The opening synthetic signal mixes 2, 8 and 38 Hz oscillations. To exercise the file reader, choose [the generated two-channel EDF](examples/synthetic-two-channel.edf) in the file picker. Select each channel in turn. The spectral peaks should move from 8 Hz to 38 Hz. Each sampled sine has a peak amplitude of approximately 100 µV.
+The opening synthetic signal mixes 2, 8 and 38 Hz oscillations. The 38 Hz component strengthens halfway through. To exercise the file reader, choose [the generated two-channel EDF](examples/synthetic-two-channel.edf) in the file picker. Select each channel in turn. The spectral peaks should move from 8 Hz to 38 Hz. Each sampled sine has a peak amplitude of approximately 100 µV.
 
 ## Methods and implementation
 
@@ -25,7 +31,7 @@ The displayed table reports absolute band power. The papers' relative-power resu
 
 **A spontaneous seizure on EEG.** Armstrong, Saraf, Bhatavdekar and Canal recorded a spontaneous generalized seizure in an adult knockout mouse from their colony. Traces spanning the event provided electrophysiological evidence alongside the observed behavior. Figure 6 shows synchronized spikes across three channels before and after the event. [Armstrong et al., Epilepsy Research (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9050957/#F6)
 
-Published figures are linked at their sources. All signals packaged with this viewer were generated specifically for demonstration.
+The example recordings are synthetic. The comparison image above is from the published research.
 
 ## Time–frequency heat maps
 

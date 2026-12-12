@@ -4,7 +4,7 @@ const rate = 512;
 const demo = {
   channels:[{label:'Synthetic cortex', unit:'µV', rate}],
   read:() => Float64Array.from({length:10*rate}, (_, i) =>
-    18*Math.sin(2*Math.PI*8*i/rate) + 7*Math.sin(2*Math.PI*38*i/rate) + 3*Math.cos(2*Math.PI*2*i/rate))
+    18*Math.sin(2*Math.PI*8*i/rate) + (i < 5*rate ? 2 : 18)*Math.sin(2*Math.PI*38*i/rate) + 3*Math.cos(2*Math.PI*2*i/rate))
 };
 let recording = demo, source = 'Synthetic signal', revision = 0;
 
