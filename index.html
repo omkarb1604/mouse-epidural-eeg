@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Epidural resting-state EEG in mice</title><link rel="stylesheet" href="style.css">
+<script defer src="signal.js"></script><script defer src="viewer.js"></script></head>
+<body><main><header><p class="byline">Omkar Bhatavdekar · Research software</p>
+<h1>Epidural resting-state EEG in mice</h1>
+<p>Explore how a cortical voltage trace becomes a spectrum. Open a recording or try the synthetic signal below.</p></header>
+<section><h2>Recording</h2><div class="controls"><label>EDF file <input id="upload" type="file" accept=".edf"></label><label>Channel <select id="channel"></select></label><button id="sample">Use synthetic signal</button></div>
+<p id="status" aria-live="polite"></p><p id="error" role="alert"></p></section>
+<section><h2>Voltage over time</h2><p id="timeInfo"></p><canvas id="trace" aria-label="Voltage over time for selected channel" role="img"></canvas></section>
+<section><h2>Power spectral density</h2><p id="peak"></p><canvas id="spectrum" aria-label="One-sided Welch power spectral density for selected channel" role="img"></canvas></section>
+<section><h2>Power by frequency band</h2><table><thead><tr><th>Band</th><th>Frequency (Hz)</th><th id="units">Power</th></tr></thead><tbody id="bands"></tbody></table></section>
+<section><h2>From recording to research</h2><article><h3>Where was the signal recorded?</h3><p>Saraf and colleagues recorded above the somatosensory and auditory cortices of freely moving adult mice. Comparing frequency bands revealed lower relative alpha power after FPT and elevated baseline relative gamma power above the left somatosensory cortex in the knockout mice.</p><a href="https://pubmed.ncbi.nlm.nih.gov/36473166/#figures">See the electrode map and recording timeline in Figure 4</a></article>
+<article><h3>What can a time series reveal?</h3><p>Armstrong and colleagues captured a spontaneous generalized seizure in an adult <i>Fmr1</i> knockout mouse. The synchronized channels made it possible to examine activity before, during and after the event.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9050957/#F6">See the pre- and post-seizure traces in Figure 6</a></article>
+<p>Omkar Bhatavdekar coauthored both studies. This browser demonstration uses a generated signal and performs exploratory analysis on files selected on your device.</p></section>
+</main></body></html>
