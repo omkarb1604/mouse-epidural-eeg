@@ -10,6 +10,8 @@ function parseEDF(buffer) {
   const decoder = new TextDecoder('latin1');
   const field = (offset, length) => decoder.decode(bytes.subarray(offset, offset + length)).trim();
   const number = (offset, width) => field(offset, width) ? Number(field(offset, width)) : NaN;
+  if (!bytes.length) throw Error('This file is empty. Choose a complete EDF recording.');
+  if (!bytes.subarray(0, 256).some(Boolean)) throw Error('The file header contains only zeros. If this is a cloud placeholder, download the original recording from OneDrive or restore it from backup, then choose the downloaded EDF.');
   if (bytes.length < 256 || field(0, 8) !== '0') throw Error('Choose a 16-bit EDF or continuous EDF+ file.');
   if (field(192, 44).startsWith('EDF+D')) throw Error('Discontinuous EDF+ recordings are unsupported.');
   const count = number(252, 4);

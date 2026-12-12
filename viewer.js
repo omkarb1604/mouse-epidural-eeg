@@ -75,6 +75,7 @@ el('saveHeat').addEventListener('click',()=>{
   link.href=el('heat').toDataURL('image/png');link.click();
 });
 function render(){
+  if (!recording) return;
   const channel = recording.channels[el('channel').selectedIndex];
   const samples = recording.read(channel);
   const {density, step} = powerSpectrum(samples,channel.rate);
@@ -99,6 +100,13 @@ function render(){
 }
 function selectRecording(next, name){
   recording=next;source=name;
+  for(const id of ['trace','heat','spectrum','bands']) el(id).closest('section').hidden=!next;
+  el('channel').disabled=!next;
+  if (!next) {
+    el('channel').replaceChildren();
+    el('status').textContent='No recording loaded.';
+    return;
+  }
   el('channel').replaceChildren(...next.channels.map(c=>new Option(c.label)));
   render();
 }
@@ -111,10 +119,10 @@ el('upload').addEventListener('change',async e=>{
     if(version!==revision)return;
     const next=parseEDF(bytes);
     selectRecording(next,file.name);
-  }catch(err){if(version===revision){selectRecording(demo,'Synthetic signal');el('error').textContent=err.message+' Showing synthetic signal.';}}
+  }catch(err){if(version===revision){selectRecording(null,'');el('upload').value='';el('error').textContent=err.message;}}
 });
 el('sample').addEventListener('click',()=>{revision++;el('upload').value='';el('error').textContent='';selectRecording(demo,'Synthetic signal');});
-el('channel').addEventListener('change',()=>{try{render();el('error').textContent='';}catch(err){selectRecording(demo,'Synthetic signal');el('error').textContent=err.message+' Showing synthetic signal.';}});
+el('channel').addEventListener('change',()=>{try{render();el('error').textContent='';}catch(err){selectRecording(null,'');el('upload').value='';el('error').textContent=err.message;}});
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(render,150);});
 selectRecording(demo,'Synthetic signal');
