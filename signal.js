@@ -42,10 +42,13 @@ function parseEDF(buffer) {
   if (!Number.isInteger(records) || records < 1 || (declared !== -1 && declared !== records)) throw Error('EDF record count does not match the file size.');
   if (!channels.length) throw Error('No supported signal channels found.');
   const view = new DataView(buffer);
-  return {channels, read(channel) {
-    const size = Math.min(records * channel.samples, Math.floor(channel.rate * 60));
+  return {channels, duration:records*duration, read(channel, start=0, seconds=60) {
+    const first = Math.ceil(start * channel.rate);
+    const last = Math.min(records*channel.samples, Math.ceil((start+seconds)*channel.rate));
+    const size = Math.max(0,last-first);
     return Float64Array.from({length:size}, (_, i) => {
-      const index = Math.floor(i / channel.samples) * recordSamples + channel.offset + i % channel.samples;
+      const sample = first+i;
+      const index = Math.floor(sample / channel.samples) * recordSamples + channel.offset + sample % channel.samples;
       return channel.physicalMin + (view.getInt16(headerSize + 2 * index, true) - channel.digitalMin) * channel.scale;
     });
   }};

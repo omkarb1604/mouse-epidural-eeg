@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Epidural resting-state EEG in mice</title><link rel="stylesheet" href="style.css">
-<script defer src="signal.js?v=edf-header-2"></script><script defer src="viewer.js?v=edf-header-2"></script></head>
+<title>Epidural resting-state EEG in mice</title><link rel="stylesheet" href="style.css?v=channel-window-1">
+<script defer src="signal.js?v=channel-window-1"></script><script defer src="viewer.js?v=channel-window-1"></script></head>
 <body><main><header><p class="byline">Omkar Bhatavdekar · Research software</p>
 <h1>Epidural resting-state EEG in mice</h1>
 <p>Explore how a cortical voltage trace becomes a spectrum. Open a recording or try the synthetic signal below.</p></header>
 <section><h2>Baseline and seizure across three cortical sites</h2>
 <figure><a href="examples/baseline-seizure.jpg"><img src="examples/baseline-seizure.jpg" alt="Six spectrograms. Baseline activity in the upper row is concentrated at lower frequencies. During the recorded seizure, the lower row shows stronger power across a wider frequency range in all three channels."></a><figcaption>Each column follows one electrode: left somatosensory cortex, right somatosensory cortex, and auditory cortex. Compare vertically at the same frequency. Warmer colors indicate higher spectral power. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9050957/">Armstrong, Saraf, Bhatavdekar and Canal (2022)</a>.</figcaption></figure>
 <p>The viewer below opens with a synthetic example. Choose an EDF file to generate a heat map for your own recording.</p></section>
-<section><h2>Recording</h2><div class="controls"><label>EDF file <input id="upload" type="file" accept=".edf"></label><label>Channel <select id="channel"></select></label><button id="sample">Use synthetic signal</button></div>
+<section><h2>Recording</h2><div class="controls"><label>EDF file <input id="upload" type="file" accept=".edf"></label><label>Trace and spectrum channel <select id="channel"></select></label><button id="sample">Use synthetic signal</button></div>
+<div id="navigation" class="controls"><label>Start (seconds) <input type="number" id="start" min="0" step="any" value="0"></label><label>Window length <select id="length"></select></label><label>Move through recording <input type="range" id="seek" min="0" value="0" step="any"></label></div>
 <p id="status" aria-live="polite"></p><p id="error" role="alert"></p></section>
+<section><h2>Channel spectrograms</h2><p>All panels use the same recording interval. Color shows power density from 0 to 80 in each channel’s squared units per Hz. Compare colors directly when units match.</p><div id="heatGrid"></div></section>
 <section><h2>Voltage over time</h2><p id="timeInfo"></p><canvas id="trace" aria-label="Voltage over time for selected channel" role="img"></canvas></section>
-<section><h2>Time–frequency heat map</h2><p id="heatInfo"></p><canvas id="heat" role="img" aria-label="Spectrogram of selected channel"></canvas><button id="saveHeat">Download heat map as PNG</button></section>
+
 <section><h2>Power spectral density</h2><p id="peak"></p><canvas id="spectrum" aria-label="One-sided Welch power spectral density for selected channel" role="img"></canvas></section>
 <section><h2>Power by frequency band</h2><table><thead><tr><th>Band</th><th>Frequency (Hz)</th><th id="units">Power</th></tr></thead><tbody id="bands"></tbody></table></section>
 <section><h2>From recording to research</h2><article><h3>Where was the signal recorded?</h3><p>Saraf and colleagues recorded above the somatosensory and auditory cortices of freely moving adult mice. Comparing frequency bands revealed lower relative alpha power after FPT and elevated baseline relative gamma power above the left somatosensory cortex in the knockout mice.</p><a href="https://pubmed.ncbi.nlm.nih.gov/36473166/#figures">See the electrode map and recording timeline in Figure 4</a></article>
